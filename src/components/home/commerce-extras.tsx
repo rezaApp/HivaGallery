@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useRef } from "react";
 import Image from "next/image";
+import { ProductImage } from "@/components/products/product-image";
 import { useTranslations } from "next-intl";
 import { PRODUCTS as CATALOG } from "@/lib/product-data";
 import { formatPrice } from "@/lib/currency";
@@ -263,12 +264,12 @@ function ProductRail({
               className="border-border bg-card group relative shrink-0 basis-[78%] snap-start overflow-hidden rounded-2xl border sm:basis-[43%] lg:basis-[23%]"
             >
               <div className="relative aspect-[4/4.5] overflow-hidden">
-                <Image
+                <ProductImage
                   src={product.image}
                   alt={product.name}
                   fill
                   sizes="(max-width: 640px) 78vw, (max-width: 1024px) 43vw, 23vw"
-                  className="object-cover transition duration-500 group-hover:scale-105"
+                  className="transition duration-500 group-hover:scale-105"
                 />
                 {"tag" in product && (
                   <span className="bg-primary text-primary-foreground absolute start-3 top-3 rounded-full px-3 py-1 text-[11px] font-bold">

@@ -1,6 +1,6 @@
 "use client";
 
-import Image from "next/image";
+import { ProductImage } from "@/components/products/product-image";
 
 import { ShoppingCart } from "lucide-react";
 import { useLocale, useTranslations } from "next-intl";
@@ -44,7 +44,7 @@ export function ProductCard({ product }: ProductCardProps) {
         tabIndex={-1}
       />
       <div className="bg-muted relative flex aspect-square items-center justify-center">
-        <Image
+        <ProductImage
           src={product.imageUrl}
           alt={product.name}
           fill

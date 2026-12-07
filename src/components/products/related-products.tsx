@@ -1,4 +1,4 @@
-import Image from "next/image";
+import { ProductImage } from "@/components/products/product-image";
 import { useTranslations } from "next-intl";
 import { Link } from "@/i18n/navigation";
 import { ShoppingCart } from "lucide-react";
@@ -57,7 +57,7 @@ export function RelatedProducts({
               tabIndex={-1}
             />
             <div className="bg-muted relative flex aspect-square items-center justify-center">
-              <Image
+              <ProductImage
                 src={product.images[0]}
                 alt={name}
                 fill
