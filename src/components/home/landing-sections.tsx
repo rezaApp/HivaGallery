@@ -1,3 +1,5 @@
+import { getTranslations } from "next-intl/server";
+import { CATEGORY_KEYS, PRODUCTS } from "@/lib/product-data";
 import Image from "next/image";
 import {
   ArrowLeft,
@@ -25,12 +27,6 @@ const COPY = {
     explore: "مشاهده‌ی مجموعه‌ها",
     collections: "کالکشن‌های هیوا",
     collectionsIntro: "برای خانه‌ای که شبیه هیچ خانه‌ی دیگری نیست.",
-    categories: ["آنتیک و عتیقه", "هنر و دکور", "پتینه و بازآفرینی"],
-    categoryText: [
-      "یادگارهای ارزشمند از گذشته",
-      "آثار منتخب هنرمندان ایرانی",
-      "بافت، رنگ و شخصیت برای فضا",
-    ],
     discover: "دیدن مجموعه",
     storyTitle: "هر شیء، یک روایت ماندگار",
     storyText:
@@ -55,12 +51,6 @@ const COPY = {
     explore: "Explore collections",
     collections: "HIVA collections",
     collectionsIntro: "For a home unlike any other.",
-    categories: ["Antiques", "Art & decor", "Patina & restoration"],
-    categoryText: [
-      "Precious keepsakes from the past",
-      "Selected works by Iranian artists",
-      "Texture, colour and character for your space",
-    ],
     discover: "View collection",
     storyTitle: "Every object, a lasting narrative",
     storyText:
@@ -88,12 +78,6 @@ const COPY = {
     explore: "استكشف المجموعات",
     collections: "مجموعات هيوَا",
     collectionsIntro: "لبيت لا يشبه أي بيت آخر.",
-    categories: ["تحف وأنتيكات", "فن وديكور", "باتينا وتجديد"],
-    categoryText: [
-      "تذكارات ثمينة من الماضي",
-      "أعمال مختارة لفنانين إيرانيين",
-      "ملمس ولون وشخصية لمساحتك",
-    ],
     discover: "عرض المجموعة",
     storyTitle: "لكل قطعة رواية باقية",
     storyText:
@@ -111,16 +95,11 @@ const COPY = {
   },
 } as const;
 
-const COLLECTION_IMAGES = [
-  "/images/hero/slide-6.png",
-  "/images/hero/slide-3.png",
-  "/images/hero/slide-5.png",
-];
-
 const BENEFIT_ICONS = [BadgeCheck, PackageCheck, Truck];
 
-export function LandingSections({ locale }: { locale: string }) {
+export async function LandingSections({ locale }: { locale: string }) {
   const copy = COPY[(locale in COPY ? locale : "fa") as Locale];
+  const t = await getTranslations({ locale, namespace: "products" });
 
   return (
     <main className="overflow-hidden">
@@ -180,24 +159,30 @@ export function LandingSections({ locale }: { locale: string }) {
             </Link>
           </div>
           <div className="grid gap-5 md:grid-cols-3">
-            {copy.categories.map((category, index) => (
+            {CATEGORY_KEYS.map((category) => (
               <Link
                 key={category}
-                href="/products"
+                href={`/products?category=${category}`}
                 className="group bg-primary relative min-h-80 overflow-hidden rounded-2xl"
               >
                 <Image
-                  src={COLLECTION_IMAGES[index]}
-                  alt={category}
+                  src={
+                    PRODUCTS.find(
+                      (product) => product.categoryKey === category
+                    )!.images[0]
+                  }
+                  alt={t(`categories.${category}`)}
                   fill
                   sizes="(max-width: 768px) 100vw, 33vw"
                   className="object-cover transition duration-500 group-hover:scale-105"
                 />
                 <div className="absolute inset-0 bg-linear-to-t from-black/80 via-black/10 to-transparent" />
                 <div className="absolute inset-x-6 bottom-6 text-white">
-                  <h3 className="text-2xl font-bold">{category}</h3>
+                  <h3 className="text-2xl font-bold">
+                    {t(`categories.${category}`)}
+                  </h3>
                   <p className="mt-2 text-sm text-white/80">
-                    {copy.categoryText[index]}
+                    {t(`subcategories.${category}.collection`)}
                   </p>
                   <span className="mt-5 inline-flex items-center gap-2 text-sm font-semibold">
                     {copy.discover}

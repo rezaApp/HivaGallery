@@ -1,373 +1,376 @@
-import type { ProductSpec, ProductReview } from "@/types";
-
+import type { ProductCategory, ProductSpec, ProductReview } from "@/types";
 export type { ProductSpec, ProductReview };
-
 export interface ProductDetail {
   id: string;
   priceUsd: number;
-  categoryKey: string;
+  categoryKey: ProductCategory;
   subcategoryKey: string;
-  longDescription: string;
+  images: string[];
   specs: ProductSpec[];
   reviews: ProductReview[];
   relatedIds: string[];
 }
-
+export const CATEGORY_KEYS: ProductCategory[] = [
+  "figurines",
+  "rockingDecor",
+  "wallHooks",
+  "jewelryStands",
+  "vases",
+  "decor",
+];
+export const SUBCATEGORY_MAP = Object.fromEntries(
+  CATEGORY_KEYS.map((key) => [key, ["collection"]])
+) as Record<ProductCategory, string[]>;
+// Prices use the existing USD-based cart contract (42,000 toman per USD).
 export const PRODUCTS: ProductDetail[] = [
   {
-    id: "1",
-    priceUsd: 59.99,
-    categoryKey: "electronics",
-    subcategoryKey: "audio",
-    longDescription:
-      "Engineered for audiophiles and everyday listeners alike, these over-ear headphones deliver rich, room-filling sound with a wide 20Hz–20kHz frequency range. The active noise cancellation system uses dual microphones to block out ambient noise, letting you focus entirely on your music. The plush protein-leather ear cushions and adjustable headband distribute weight evenly, so even marathon listening sessions remain comfortable. A single charge over USB-C delivers up to 30 hours of playback, and the 3.5mm jack keeps them usable when the battery runs low.",
-    specs: [
-      { key: "noiseCancelling", value: "Active Noise Cancellation" },
-      { key: "driver", value: "40mm Dynamic Driver" },
-      { key: "frequency", value: "20Hz – 20kHz" },
-      { key: "battery", value: "30 hours" },
-      { key: "connectivity", value: "Bluetooth 5.0 / 3.5mm Jack" },
-      { key: "weight", value: "250 g" },
+    id: "rocking-horse-gift",
+    priceUsd: 23.80952380952381,
+    categoryKey: "rockingDecor",
+    subcategoryKey: "collection",
+    images: [
+      "/images/products/rocking-horse-gift/IMG_0632.webp",
+      "/images/products/rocking-horse-gift/IMG_0633.webp",
+      "/images/products/rocking-horse-gift/IMG_0635.webp",
+      "/images/products/rocking-horse-gift/IMG_0636.webp",
+      "/images/products/rocking-horse-gift/IMG_0640.webp",
     ],
-    reviews: [
-      {
-        id: "r1-1",
-        author: "Alex M.",
-        rating: 5,
-        date: "2025-11-12",
-        body: "Incredible sound quality and the noise cancelling is superb. Battery lasts forever.",
-      },
-      {
-        id: "r1-2",
-        author: "Sarah K.",
-        rating: 4,
-        date: "2025-10-05",
-        body: "Very comfortable for long sessions. Slightly heavy but absolutely worth it.",
-      },
-      {
-        id: "r1-3",
-        author: "James R.",
-        rating: 5,
-        date: "2025-09-20",
-        body: "Best headphones I've owned. Highly recommend to anyone who values audio quality.",
-      },
-    ],
-    relatedIds: ["2", "10", "9"],
+    specs: [],
+    reviews: [],
+    relatedIds: ["rocking-horse-tree", "rocking-horse-pole", "rocking-deer"],
   },
   {
-    id: "2",
-    priceUsd: 24.5,
-    categoryKey: "electronics",
-    subcategoryKey: "wearables",
-    longDescription:
-      "This slim fitness tracker packs serious technology into an elegant package. The always-on 1.4-inch AMOLED display is sharp and readable even in direct sunlight, while the built-in GPS logs your routes with precision so you can leave your phone behind. The 5 ATM water resistance rating means it handles swimming and heavy rain without issue. Heart-rate and SpO2 sensors provide continuous health monitoring, and the 7-day battery ensures you only need to charge once a week. Switch between silicone and leather straps to match any occasion.",
-    specs: [
-      { key: "display", value: "1.4-inch AMOLED" },
-      { key: "battery", value: "7 days" },
-      { key: "waterResistance", value: "5 ATM" },
-      { key: "gps", value: "Built-in GPS" },
-      { key: "strap", value: "Silicone / Leather" },
-      { key: "weight", value: "38 g" },
+    id: "rocking-horse-tree",
+    priceUsd: 23.80952380952381,
+    categoryKey: "rockingDecor",
+    subcategoryKey: "collection",
+    images: [
+      "/images/products/rocking-horse-tree/IMG_0459.webp",
+      "/images/products/rocking-horse-tree/IMG_0460.webp",
+      "/images/products/rocking-horse-tree/IMG_0461.webp",
+      "/images/products/rocking-horse-tree/IMG_0462.webp",
+      "/images/products/rocking-horse-tree/IMG_0463.webp",
     ],
-    reviews: [
-      {
-        id: "r2-1",
-        author: "Maria L.",
-        rating: 5,
-        date: "2025-12-01",
-        body: "Tracks everything accurately. The GPS lock is impressively fast.",
-      },
-      {
-        id: "r2-2",
-        author: "Tom B.",
-        rating: 4,
-        date: "2025-11-18",
-        body: "Great watch for the price. Battery life is exactly as advertised.",
-      },
-    ],
-    relatedIds: ["1", "10", "8"],
+    specs: [],
+    reviews: [],
+    relatedIds: ["rocking-horse-gift", "rocking-horse-pole", "rocking-deer"],
   },
   {
-    id: "3",
-    priceUsd: 89.99,
-    categoryKey: "sports",
-    subcategoryKey: "running",
-    longDescription:
-      "Designed in collaboration with long-distance runners, these shoes strike the perfect balance between cushioning and ground feel. The engineered mesh upper wraps your foot in a breathable, sock-like fit while remaining durable enough for high-mileage training. The responsive foam midsole returns energy with every stride, reducing fatigue on longer efforts. An 8 mm heel-to-toe drop suits a natural mid-foot strike, and the durable outsole provides reliable grip on both road and light trail. At just 270 g per shoe, they disappear on your feet so you can focus on the run.",
-    specs: [
-      { key: "material", value: "Engineered Mesh Upper" },
-      { key: "sole", value: "Responsive Foam Midsole" },
-      { key: "closure", value: "Lace-up" },
-      { key: "drop", value: "8 mm" },
-      { key: "weight", value: "270 g (size 42)" },
+    id: "rocking-horse-pole",
+    priceUsd: 23.80952380952381,
+    categoryKey: "rockingDecor",
+    subcategoryKey: "collection",
+    images: [
+      "/images/products/rocking-horse-pole/IMG_0464.webp",
+      "/images/products/rocking-horse-pole/IMG_0465.webp",
+      "/images/products/rocking-horse-pole/IMG_0466.webp",
+      "/images/products/rocking-horse-pole/IMG_0467.webp",
+      "/images/products/rocking-horse-pole/IMG_0468.webp",
     ],
-    reviews: [
-      {
-        id: "r3-1",
-        author: "Chris P.",
-        rating: 5,
-        date: "2025-10-30",
-        body: "Incredibly light and breathable. My long run times improved after switching to these.",
-      },
-      {
-        id: "r3-2",
-        author: "Dana W.",
-        rating: 4,
-        date: "2025-09-15",
-        body: "Comfortable from the first wear. Cushioning is excellent for half-marathon distances.",
-      },
-    ],
-    relatedIds: ["4", "8", "2"],
+    specs: [],
+    reviews: [],
+    relatedIds: ["rocking-horse-gift", "rocking-horse-tree", "rocking-deer"],
   },
   {
-    id: "4",
-    priceUsd: 35.0,
-    categoryKey: "sports",
-    subcategoryKey: "yoga",
-    longDescription:
-      "Made from a blend of natural rubber and TPE, this mat provides a stable, grippy surface that stays put during even the most demanding flows. At 6 mm thick, it cushions joints without sacrificing the firm feedback needed for balance poses. Laser-etched alignment lines guide hand and foot placement for beginners and advanced practitioners alike. The closed-cell surface repels moisture, making it easy to wipe clean after hot yoga, and the included carry strap folds the mat compactly for your commute to the studio.",
-    specs: [
-      { key: "material", value: "Natural Rubber & TPE" },
-      { key: "thickness", value: "6 mm" },
-      { key: "dimensions", value: "183 × 61 cm" },
-      { key: "texture", value: "Non-slip dual surface" },
-      { key: "weight", value: "1.5 kg" },
+    id: "jewelry-stand-dark",
+    priceUsd: 23.80952380952381,
+    categoryKey: "jewelryStands",
+    subcategoryKey: "collection",
+    images: [
+      "/images/products/jewelry-stand-dark/IMG_0442.webp",
+      "/images/products/jewelry-stand-dark/IMG_0443.webp",
+      "/images/products/jewelry-stand-dark/IMG_0446.webp",
     ],
-    reviews: [
-      {
-        id: "r4-1",
-        author: "Yuki T.",
-        rating: 5,
-        date: "2025-11-25",
-        body: "Best mat I've used. The alignment lines are super helpful for beginners.",
-      },
-      {
-        id: "r4-2",
-        author: "Elena S.",
-        rating: 5,
-        date: "2025-10-10",
-        body: "Eco-friendly and very grippy. Doesn't slip even during hot yoga.",
-      },
-    ],
-    relatedIds: ["3", "8", "6"],
+    specs: [],
+    reviews: [],
+    relatedIds: ["jewelry-stand-rose"],
   },
   {
-    id: "5",
-    priceUsd: 149.99,
-    categoryKey: "kitchen",
-    subcategoryKey: "coffee",
-    longDescription:
-      "This 12-cup drip coffee maker elevates your morning routine with a built-in conical burr grinder that grinds beans fresh for every brew. The 24-hour programmable timer means coffee is ready the moment you wake up. Brewing at the optimal 92–96 °C water temperature, it extracts maximum flavour without bitterness. The double-walled thermal carafe keeps coffee hot for hours without a warming plate that scorches the brew. A pause-and-pour feature lets you steal a cup mid-cycle, and the removable water reservoir makes refilling effortless.",
-    specs: [
-      { key: "capacity", value: "12 cups" },
-      { key: "grinder", value: "Built-in Burr Grinder" },
-      { key: "programmable", value: "24-hour programmable" },
-      { key: "carafeType", value: "Thermal Carafe" },
-      { key: "power", value: "1000 W" },
+    id: "jewelry-stand-rose",
+    priceUsd: 23.80952380952381,
+    categoryKey: "jewelryStands",
+    subcategoryKey: "collection",
+    images: [
+      "/images/products/jewelry-stand-rose/IMG_0449.webp",
+      "/images/products/jewelry-stand-rose/IMG_0450.webp",
     ],
-    reviews: [
-      {
-        id: "r5-1",
-        author: "Marco V.",
-        rating: 5,
-        date: "2025-12-05",
-        body: "The built-in grinder makes a huge difference. Fresh-ground every morning.",
-      },
-      {
-        id: "r5-2",
-        author: "Susan H.",
-        rating: 4,
-        date: "2025-11-02",
-        body: "Easy to program and clean. The thermal carafe keeps coffee hot for hours.",
-      },
-      {
-        id: "r5-3",
-        author: "Leo D.",
-        rating: 5,
-        date: "2025-09-28",
-        body: "Worth every cent. Better coffee than most cafés.",
-      },
-    ],
-    relatedIds: ["9", "6", "7"],
+    specs: [],
+    reviews: [],
+    relatedIds: ["jewelry-stand-dark"],
   },
   {
-    id: "6",
-    priceUsd: 45.0,
-    categoryKey: "accessories",
-    subcategoryKey: "wallets",
-    longDescription:
-      "Handcrafted from full-grain leather that develops a rich patina over time, this bi-fold wallet is built to last a decade. The slim profile holds eight cards across four double-stitched slots without the unsightly bulge of traditional wallets. An RFID-blocking lining shields your contactless cards from electronic skimming. A full-length bill compartment keeps notes flat and unfolded. At just 65 g and 11 × 9 cm folded, it slips effortlessly into a front trouser pocket — exactly where a wallet should be.",
-    specs: [
-      { key: "material", value: "Full-grain Leather" },
-      { key: "slots", value: "8 Card Slots" },
-      { key: "protection", value: "RFID Blocking" },
-      { key: "dimensions", value: "11 × 9 cm" },
-      { key: "closure", value: "Bi-fold" },
-      { key: "weight", value: "65 g" },
+    id: "snowy-pine-tree",
+    priceUsd: 23.80952380952381,
+    categoryKey: "decor",
+    subcategoryKey: "collection",
+    images: [
+      "/images/products/snowy-pine-tree/IMG_0556.webp",
+      "/images/products/snowy-pine-tree/IMG_0557.webp",
     ],
-    reviews: [
-      {
-        id: "r6-1",
-        author: "Ahmed K.",
-        rating: 5,
-        date: "2025-10-20",
-        body: "Premium leather and very slim. Fits perfectly in a front pocket.",
-      },
-      {
-        id: "r6-2",
-        author: "Nina R.",
-        rating: 4,
-        date: "2025-09-08",
-        body: "Great quality for the price. The RFID protection is a bonus.",
-      },
-    ],
-    relatedIds: ["7", "4", "5"],
+    specs: [],
+    reviews: [],
+    relatedIds: ["golden-butterflies", "green-scooter"],
   },
   {
-    id: "7",
-    priceUsd: 75.0,
-    categoryKey: "accessories",
-    subcategoryKey: "eyewear",
-    longDescription:
-      "These aviator sunglasses combine classic style with modern optical engineering. The polarized polycarbonate lenses eliminate horizontal glare from reflective surfaces — ideal for driving, water sports, and alpine environments. UV400 coating blocks 100% of UVA and UVB radiation. The aerospace-grade titanium frame weighs just 20 g, making it one of the lightest full-metal frames available, while spring-loaded hinges adapt to any face shape. Scratch-resistant lens coating and an included hard case ensure they stay pristine for years.",
-    specs: [
-      { key: "lens", value: "Polarized Polycarbonate" },
-      { key: "frame", value: "Titanium" },
-      { key: "uv", value: "UV400 Protection" },
-      { key: "style", value: "Aviator" },
-      { key: "weight", value: "20 g" },
+    id: "golden-butterflies",
+    priceUsd: 23.80952380952381,
+    categoryKey: "decor",
+    subcategoryKey: "collection",
+    images: [
+      "/images/products/golden-butterflies/IMG_0470.webp",
+      "/images/products/golden-butterflies/IMG_0471.webp",
+      "/images/products/golden-butterflies/IMG_0472.webp",
+      "/images/products/golden-butterflies/IMG_0473.webp",
+      "/images/products/golden-butterflies/IMG_0475.webp",
     ],
-    reviews: [
-      {
-        id: "r7-1",
-        author: "Carlos M.",
-        rating: 5,
-        date: "2025-11-08",
-        body: "Incredibly light and the polarization is top-notch. No glare on water.",
-      },
-      {
-        id: "r7-2",
-        author: "Priya N.",
-        rating: 4,
-        date: "2025-10-14",
-        body: "Stylish and durable. The titanium frame feels very premium.",
-      },
-    ],
-    relatedIds: ["6", "3", "8"],
+    specs: [],
+    reviews: [],
+    relatedIds: ["snowy-pine-tree", "green-scooter"],
   },
   {
-    id: "8",
-    priceUsd: 22.0,
-    categoryKey: "sports",
-    subcategoryKey: "hydration",
-    longDescription:
-      "Built from food-grade 18/8 stainless steel and featuring a double-wall vacuum insulation chamber, this 750 ml bottle keeps drinks cold for 24 hours and hot for 12. The powder-coated exterior provides a secure grip even with wet hands and resists dents better than bare metal. A wide-mouth opening fits ice cubes and makes cleaning with a bottle brush straightforward. The leak-proof lid with carrying loop doubles as a travel mug lid. BPA-free and condensation-free — the outer surface stays dry so it won't soak your bag.",
-    specs: [
-      { key: "material", value: "18/8 Stainless Steel" },
-      { key: "insulation", value: "Double-wall Vacuum" },
-      { key: "cold", value: "24 hours" },
-      { key: "hot", value: "12 hours" },
-      { key: "volume", value: "750 ml" },
-      { key: "weight", value: "320 g (empty)" },
-    ],
-    reviews: [
-      {
-        id: "r8-1",
-        author: "Finn O.",
-        rating: 5,
-        date: "2025-12-10",
-        body: "Ice stays frozen for 24 hours even in summer. Totally worth it.",
-      },
-      {
-        id: "r8-2",
-        author: "Laura G.",
-        rating: 5,
-        date: "2025-10-22",
-        body: "The perfect size for the gym. No leaks and very easy to clean.",
-      },
-    ],
-    relatedIds: ["3", "4", "7"],
+    id: "giraffe-wall-hook",
+    priceUsd: 23.80952380952381,
+    categoryKey: "wallHooks",
+    subcategoryKey: "collection",
+    images: ["/images/products/giraffe-wall-hook/IMG_0494.webp"],
+    specs: [],
+    reviews: [],
+    relatedIds: ["horse-wall-hook", "elephant-wall-hook", "ram-wall-hook"],
   },
   {
-    id: "9",
-    priceUsd: 38.99,
-    categoryKey: "homeOffice",
-    subcategoryKey: "lighting",
-    longDescription:
-      "This architect-style LED desk lamp is engineered for all-day work. The high-CRI LEDs render colours accurately, reducing eye strain during long screen sessions, while the stepless touch dimmer lets you dial brightness from a gentle 10% nightlight to a full 450 lm task beam. Colour temperature adjusts from warm 2700 K for relaxed evenings to cool 6500 K for sharp focus. A built-in USB-A port on the base charges your phone or tablet without occupying a wall socket. The articulating arm swings and tilts freely, directing light exactly where you need it.",
-    specs: [
-      { key: "technology", value: "LED" },
-      { key: "brightness", value: "450 lm" },
-      { key: "colorTemp", value: "2700K – 6500K adjustable" },
-      { key: "usbPort", value: "USB-A 5W Charging" },
-      { key: "control", value: "Touch dimmer" },
-      { key: "power", value: "12 W" },
+    id: "horse-wall-hook",
+    priceUsd: 23.80952380952381,
+    categoryKey: "wallHooks",
+    subcategoryKey: "collection",
+    images: [
+      "/images/products/horse-wall-hook/IMG_0510.webp",
+      "/images/products/horse-wall-hook/IMG_0512.webp",
+      "/images/products/horse-wall-hook/IMG_0513.webp",
+      "/images/products/horse-wall-hook/IMG_0515.webp",
     ],
-    reviews: [
-      {
-        id: "r9-1",
-        author: "Oliver T.",
-        rating: 5,
-        date: "2025-11-29",
-        body: "The adjustable color temperature is a game-changer for late-night work.",
-      },
-      {
-        id: "r9-2",
-        author: "Hana M.",
-        rating: 4,
-        date: "2025-10-17",
-        body: "Great build quality. The USB port on the base is super convenient.",
-      },
-    ],
-    relatedIds: ["10", "5", "1"],
+    specs: [],
+    reviews: [],
+    relatedIds: ["giraffe-wall-hook", "elephant-wall-hook", "ram-wall-hook"],
   },
   {
-    id: "10",
-    priceUsd: 129.0,
-    categoryKey: "electronics",
-    subcategoryKey: "peripherals",
-    longDescription:
-      "The 80% tenkeyless layout removes the numpad while keeping every key a touch-typist needs, freeing up desk space for a wider mouse range. Tactile brown switches deliver a satisfying bump on actuation without the loud click of blue switches — professional enough for open-plan offices, satisfying enough for marathon gaming sessions. Per-key RGB backlighting is configurable via onboard memory, so your lighting profile follows the keyboard to any machine. Connect via USB-C for zero-latency wired use or switch to Bluetooth 5.1 for cable-free productivity across up to three paired devices.",
-    specs: [
-      { key: "layout", value: "80% TKL (87-key)" },
-      { key: "switches", value: "Tactile Brown" },
-      { key: "backlighting", value: "Per-key RGB" },
-      { key: "connectivity", value: "USB-C / Bluetooth 5.1" },
-      { key: "weight", value: "850 g" },
+    id: "elephant-wall-hook",
+    priceUsd: 23.80952380952381,
+    categoryKey: "wallHooks",
+    subcategoryKey: "collection",
+    images: [
+      "/images/products/elephant-wall-hook/IMG_0534.webp",
+      "/images/products/elephant-wall-hook/IMG_0537.webp",
     ],
-    reviews: [
-      {
-        id: "r10-1",
-        author: "Dev S.",
-        rating: 5,
-        date: "2025-12-03",
-        body: "Tactile feedback is perfect for typing. The RGB is gorgeous.",
-      },
-      {
-        id: "r10-2",
-        author: "Rachel B.",
-        rating: 4,
-        date: "2025-11-14",
-        body: "Solid build. The Bluetooth connection is reliable across all my devices.",
-      },
-      {
-        id: "r10-3",
-        author: "Kai L.",
-        rating: 5,
-        date: "2025-10-01",
-        body: "Best keyboard I've ever used. The compact layout frees up a lot of desk space.",
-      },
+    specs: [],
+    reviews: [],
+    relatedIds: ["giraffe-wall-hook", "horse-wall-hook", "ram-wall-hook"],
+  },
+  {
+    id: "ram-wall-hook",
+    priceUsd: 23.80952380952381,
+    categoryKey: "wallHooks",
+    subcategoryKey: "collection",
+    images: [
+      "/images/products/ram-wall-hook/IMG_0506.webp",
+      "/images/products/ram-wall-hook/IMG_0507.webp",
+      "/images/products/ram-wall-hook/IMG_0508.webp",
     ],
-    relatedIds: ["1", "9", "2"],
+    specs: [],
+    reviews: [],
+    relatedIds: ["giraffe-wall-hook", "horse-wall-hook", "elephant-wall-hook"],
+  },
+  {
+    id: "deer-wall-hook",
+    priceUsd: 23.80952380952381,
+    categoryKey: "wallHooks",
+    subcategoryKey: "collection",
+    images: [
+      "/images/products/deer-wall-hook/IMG_0518.webp",
+      "/images/products/deer-wall-hook/IMG_0519.webp",
+      "/images/products/deer-wall-hook/IMG_0522.webp",
+    ],
+    specs: [],
+    reviews: [],
+    relatedIds: ["giraffe-wall-hook", "horse-wall-hook", "elephant-wall-hook"],
+  },
+  {
+    id: "green-scooter",
+    priceUsd: 23.80952380952381,
+    categoryKey: "decor",
+    subcategoryKey: "collection",
+    images: [
+      "/images/products/green-scooter/IMG_0543.webp",
+      "/images/products/green-scooter/IMG_0544.webp",
+      "/images/products/green-scooter/IMG_0545.webp",
+      "/images/products/green-scooter/IMG_0546.webp",
+      "/images/products/green-scooter/IMG_0547.webp",
+      "/images/products/green-scooter/IMG_0549.webp",
+      "/images/products/green-scooter/IMG_0551.webp",
+    ],
+    specs: [],
+    reviews: [],
+    relatedIds: ["snowy-pine-tree", "golden-butterflies"],
+  },
+  {
+    id: "bear-yellow-sweater",
+    priceUsd: 23.80952380952381,
+    categoryKey: "figurines",
+    subcategoryKey: "collection",
+    images: [
+      "/images/products/bear-yellow-sweater/IMG_0427.webp",
+      "/images/products/bear-yellow-sweater/IMG_0428.webp",
+    ],
+    specs: [],
+    reviews: [],
+    relatedIds: ["bear-brown-coat", "rabbit-red-coat", "woman-bowl"],
+  },
+  {
+    id: "bear-brown-coat",
+    priceUsd: 23.80952380952381,
+    categoryKey: "figurines",
+    subcategoryKey: "collection",
+    images: [
+      "/images/products/bear-brown-coat/IMG_0437.webp",
+      "/images/products/bear-brown-coat/IMG_0438.webp",
+    ],
+    specs: [],
+    reviews: [],
+    relatedIds: ["bear-yellow-sweater", "rabbit-red-coat", "woman-bowl"],
+  },
+  {
+    id: "rabbit-red-coat",
+    priceUsd: 23.80952380952381,
+    categoryKey: "figurines",
+    subcategoryKey: "collection",
+    images: ["/images/products/rabbit-red-coat/IMG_0561.webp"],
+    specs: [],
+    reviews: [],
+    relatedIds: ["bear-yellow-sweater", "bear-brown-coat", "woman-bowl"],
+  },
+  {
+    id: "woman-bowl",
+    priceUsd: 23.80952380952381,
+    categoryKey: "figurines",
+    subcategoryKey: "collection",
+    images: [
+      "/images/products/woman-bowl/IMG_0650.webp",
+      "/images/products/woman-bowl/IMG_0651.webp",
+      "/images/products/woman-bowl/IMG_0652.webp",
+      "/images/products/woman-bowl/IMG_0662.webp",
+    ],
+    specs: [],
+    reviews: [],
+    relatedIds: ["bear-yellow-sweater", "bear-brown-coat", "rabbit-red-coat"],
+  },
+  {
+    id: "squirrel-pinecone",
+    priceUsd: 23.80952380952381,
+    categoryKey: "figurines",
+    subcategoryKey: "collection",
+    images: [
+      "/images/products/squirrel-pinecone/IMG_0584.webp",
+      "/images/products/squirrel-pinecone/IMG_0586.webp",
+      "/images/products/squirrel-pinecone/IMG_0589.webp",
+    ],
+    specs: [],
+    reviews: [],
+    relatedIds: ["bear-yellow-sweater", "bear-brown-coat", "rabbit-red-coat"],
+  },
+  {
+    id: "long-horned-gazelle",
+    priceUsd: 23.80952380952381,
+    categoryKey: "figurines",
+    subcategoryKey: "collection",
+    images: [
+      "/images/products/long-horned-gazelle/IMG_0609.webp",
+      "/images/products/long-horned-gazelle/IMG_0612.webp",
+      "/images/products/long-horned-gazelle/IMG_0616.webp",
+    ],
+    specs: [],
+    reviews: [],
+    relatedIds: ["bear-yellow-sweater", "bear-brown-coat", "rabbit-red-coat"],
+  },
+  {
+    id: "angel-flower-crown",
+    priceUsd: 23.80952380952381,
+    categoryKey: "figurines",
+    subcategoryKey: "collection",
+    images: [
+      "/images/products/angel-flower-crown/IMG_0485.webp",
+      "/images/products/angel-flower-crown/IMG_0487.webp",
+      "/images/products/angel-flower-crown/IMG_0488.webp",
+      "/images/products/angel-flower-crown/IMG_0489.webp",
+    ],
+    specs: [],
+    reviews: [],
+    relatedIds: ["bear-yellow-sweater", "bear-brown-coat", "rabbit-red-coat"],
+  },
+  {
+    id: "butterfly-fairy",
+    priceUsd: 23.80952380952381,
+    categoryKey: "figurines",
+    subcategoryKey: "collection",
+    images: ["/images/products/butterfly-fairy/IMG_0643.webp"],
+    specs: [],
+    reviews: [],
+    relatedIds: ["bear-yellow-sweater", "bear-brown-coat", "rabbit-red-coat"],
+  },
+  {
+    id: "long-tailed-cat",
+    priceUsd: 23.80952380952381,
+    categoryKey: "figurines",
+    subcategoryKey: "collection",
+    images: [
+      "/images/products/long-tailed-cat/IMG_0563.webp",
+      "/images/products/long-tailed-cat/IMG_0564.webp",
+    ],
+    specs: [],
+    reviews: [],
+    relatedIds: ["bear-yellow-sweater", "bear-brown-coat", "rabbit-red-coat"],
+  },
+  {
+    id: "girl-flower-vase",
+    priceUsd: 23.80952380952381,
+    categoryKey: "vases",
+    subcategoryKey: "collection",
+    images: [
+      "/images/products/girl-flower-vase/IMG_0477.webp",
+      "/images/products/girl-flower-vase/IMG_0478.webp",
+      "/images/products/girl-flower-vase/IMG_0482.webp",
+      "/images/products/girl-flower-vase/IMG_0483.webp",
+      "/images/products/girl-flower-vase/IMG_0484.webp",
+    ],
+    specs: [],
+    reviews: [],
+    relatedIds: [],
+  },
+  {
+    id: "rocking-deer",
+    priceUsd: 23.80952380952381,
+    categoryKey: "rockingDecor",
+    subcategoryKey: "collection",
+    images: [
+      "/images/products/rocking-deer/IMG_0617.webp",
+      "/images/products/rocking-deer/IMG_0619.webp",
+      "/images/products/rocking-deer/IMG_0621.webp",
+      "/images/products/rocking-deer/IMG_0623.webp",
+      "/images/products/rocking-deer/IMG_0624.webp",
+    ],
+    specs: [],
+    reviews: [],
+    relatedIds: [
+      "rocking-horse-gift",
+      "rocking-horse-tree",
+      "rocking-horse-pole",
+    ],
   },
 ];
-
 export function getProduct(id: string): ProductDetail | undefined {
-  return PRODUCTS.find((p) => p.id === id);
+  return PRODUCTS.find((product) => product.id === id);
 }
-
 export function getRelatedProducts(ids: string[]): ProductDetail[] {
-  return ids
-    .map((id) => PRODUCTS.find((p) => p.id === id))
-    .filter(Boolean) as ProductDetail[];
+  return ids.flatMap((id) => {
+    const product = getProduct(id);
+    return product ? [product] : [];
+  });
 }

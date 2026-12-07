@@ -1,6 +1,7 @@
+import Image from "next/image";
 import { useTranslations } from "next-intl";
 import { Link } from "@/i18n/navigation";
-import { ShoppingBag, ShoppingCart } from "lucide-react";
+import { ShoppingCart } from "lucide-react";
 import { Card } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { useCartStore } from "@/store/cart";
@@ -56,7 +57,13 @@ export function RelatedProducts({
               tabIndex={-1}
             />
             <div className="bg-muted relative flex aspect-square items-center justify-center">
-              <ShoppingBag className="text-muted-foreground size-10" />
+              <Image
+                src={product.images[0]}
+                alt={name}
+                fill
+                sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
+                className="object-contain"
+              />
             </div>
             <div className="relative z-10 flex flex-1 flex-col gap-3 p-4">
               <div className="space-y-1.5">

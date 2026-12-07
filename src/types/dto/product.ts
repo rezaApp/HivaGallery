@@ -1,11 +1,12 @@
 import type { PaginatedResponse } from "./common";
 
 export type ProductCategory =
-  | "electronics"
-  | "sports"
-  | "kitchen"
-  | "accessories"
-  | "homeOffice";
+  | "figurines"
+  | "rockingDecor"
+  | "wallHooks"
+  | "jewelryStands"
+  | "vases"
+  | "decor";
 
 export type ProductSortKey =
   | "name-asc"
@@ -47,6 +48,7 @@ export interface ProductDetailDto extends ProductDto {
 }
 
 export interface ProductCardDto {
+  imageUrl: string;
   id: string;
   name: string;
   description: string;

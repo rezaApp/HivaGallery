@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import { useState } from "react";
 import { useParams } from "next/navigation";
 import { useTranslations, useLocale } from "next-intl";
@@ -39,6 +40,7 @@ export default function ProductDetailView() {
   const addToast = useToastStore((s) => s.addToast);
 
   const [qty, setQty] = useState(1);
+  const [selectedImage, setSelectedImage] = useState<string | null>(null);
   const [activeTab, setActiveTab] = useState<Tab>("specs");
 
   const product = getProduct(id);
@@ -106,9 +108,45 @@ export default function ProductDetailView() {
 
       {/* Hero */}
       <div className="grid gap-8 lg:grid-cols-2 lg:gap-12">
-        {/* Image placeholder */}
-        <div className="bg-muted from-primary/5 to-primary/10 flex aspect-square items-center justify-center overflow-hidden rounded-2xl bg-gradient-to-br">
-          <ShoppingBag className="text-primary/20 size-32" />
+        <div className="space-y-3">
+          <div className="bg-muted relative aspect-square overflow-hidden rounded-2xl">
+            <Image
+              src={
+                selectedImage && product.images.includes(selectedImage)
+                  ? selectedImage
+                  : product.images[0]
+              }
+              alt={name}
+              fill
+              sizes="(max-width: 1024px) 100vw, 50vw"
+              className="object-contain"
+            />
+          </div>
+          <div className="flex flex-wrap gap-2">
+            {product.images.map((image, index) => (
+              <button
+                key={image}
+                type="button"
+                onClick={() => setSelectedImage(image)}
+                aria-label={td("imageLabel", { number: index + 1, name })}
+                aria-pressed={(selectedImage ?? product.images[0]) === image}
+                className={cn(
+                  "relative size-20 overflow-hidden rounded-lg border-2",
+                  (selectedImage ?? product.images[0]) === image
+                    ? "border-primary"
+                    : "border-transparent"
+                )}
+              >
+                <Image
+                  src={image}
+                  alt={td("imageLabel", { number: index + 1, name })}
+                  fill
+                  sizes="80px"
+                  className="object-contain"
+                />
+              </button>
+            ))}
+          </div>
         </div>
 
         {/* Info */}
@@ -189,9 +227,7 @@ export default function ProductDetailView() {
         <h2 className="text-foreground text-xl font-bold">
           {td("descriptionTitle")}
         </h2>
-        <p className="text-muted-foreground leading-relaxed">
-          {product.longDescription}
-        </p>
+        <p className="text-muted-foreground leading-relaxed">{description}</p>
       </div>
 
       {/* Tabs */}

@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { getTranslations, getLocale } from "next-intl/server";
+import { getTranslations } from "next-intl/server";
 import { getProduct } from "@/lib/product-data";
 import { JsonLd } from "@/components/json-ld";
 import {
@@ -69,6 +69,7 @@ export default async function ProductDetailPage({
         description,
         url: localePath(locale, path),
         inLanguage: locale,
+        image: product.images,
         offers: {
           "@type": "Offer",
           price: product.priceUsd,

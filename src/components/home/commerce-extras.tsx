@@ -2,6 +2,9 @@
 
 import { useCallback, useEffect, useRef } from "react";
 import Image from "next/image";
+import { useTranslations } from "next-intl";
+import { PRODUCTS as CATALOG } from "@/lib/product-data";
+import { formatPrice } from "@/lib/currency";
 import {
   Camera,
   ChevronLeft,
@@ -16,164 +19,13 @@ import { Link } from "@/i18n/navigation";
 import { Fireflies } from "@/components/home/fireflies";
 
 type Locale = "fa" | "en" | "ar";
-type Product = { image: string; name: string; price: string; tag?: string };
-
-const PRODUCTS: Product[] = [
-  {
-    image: "/images/hero/slide-1.png",
-    name: "آینه پتینه‌کاری‌شده",
-    price: "۸٬۴۵۰٬۰۰۰ تومان",
-    tag: "فروش ویژه",
-  },
-  {
-    image: "/images/hero/slide-3.png",
-    name: "گلدان سفالی دست‌ساز",
-    price: "۳٬۸۹۰٬۰۰۰ تومان",
-    tag: "فروش ویژه",
-  },
-  {
-    image: "/images/hero/slide-5.png",
-    name: "چراغ رومیزی وینتیج",
-    price: "۶٬۲۵۰٬۰۰۰ تومان",
-    tag: "فروش ویژه",
-  },
-  {
-    image: "/images/hero/slide-6.png",
-    name: "قاب نقاشی کلاسیک",
-    price: "۵٬۶۵۰٬۰۰۰ تومان",
-    tag: "فروش ویژه",
-  },
-  {
-    image: "/images/hero/slide-2.png",
-    name: "مجسمه برنزی اصیل",
-    price: "۹٬۸۰۰٬۰۰۰ تومان",
-    tag: "فروش ویژه",
-  },
-];
-
-const BEST_SELLERS: Product[] = [
-  {
-    image: "/images/hero/slide-6.png",
-    name: "ساعت دیواری آنتیک",
-    price: "۱۲٬۹۰۰٬۰۰۰ تومان",
-  },
-  {
-    image: "/images/hero/slide-2.png",
-    name: "تابلو نقش‌برجسته",
-    price: "۷٬۴۵۰٬۰۰۰ تومان",
-  },
-  {
-    image: "/images/hero/slide-4.png",
-    name: "شمعدان برنجی",
-    price: "۴٬۱۰۰٬۰۰۰ تومان",
-  },
-  {
-    image: "/images/hero/slide-1.png",
-    name: "سینی قلم‌زنی‌شده",
-    price: "۵٬۹۵۰٬۰۰۰ تومان",
-  },
-  {
-    image: "/images/hero/slide-3.png",
-    name: "ظرف دکوری کهنه‌نما",
-    price: "۳٬۷۵۰٬۰۰۰ تومان",
-  },
-];
-
-const PRODUCT_TRANSLATIONS = {
-  fa: {
-    specialTag: "فروش ویژه",
-    special: [
-      "آینه پتینه‌کاری‌شده",
-      "گلدان سفالی دست‌ساز",
-      "چراغ رومیزی وینتیج",
-      "قاب نقاشی کلاسیک",
-      "مجسمه برنزی اصیل",
-    ],
-    best: [
-      "ساعت دیواری آنتیک",
-      "تابلو نقش‌برجسته",
-      "شمعدان برنجی",
-      "سینی قلم‌زنی‌شده",
-      "ظرف دکوری کهنه‌نما",
-    ],
-    specialPrices: [
-      "۸٬۴۵۰٬۰۰۰ تومان",
-      "۳٬۸۹۰٬۰۰۰ تومان",
-      "۶٬۲۵۰٬۰۰۰ تومان",
-      "۵٬۶۵۰٬۰۰۰ تومان",
-      "۹٬۸۰۰٬۰۰۰ تومان",
-    ],
-    bestPrices: [
-      "۱۲٬۹۰۰٬۰۰۰ تومان",
-      "۷٬۴۵۰٬۰۰۰ تومان",
-      "۴٬۱۰۰٬۰۰۰ تومان",
-      "۵٬۹۵۰٬۰۰۰ تومان",
-      "۳٬۷۵۰٬۰۰۰ تومان",
-    ],
-  },
-  en: {
-    specialTag: "Special offer",
-    special: [
-      "Patina-finished mirror",
-      "Handmade ceramic vase",
-      "Vintage table lamp",
-      "Classic painting frame",
-      "Authentic bronze sculpture",
-    ],
-    best: [
-      "Antique wall clock",
-      "Relief artwork",
-      "Brass candlestick",
-      "Engraved serving tray",
-      "Antique-style decorative vessel",
-    ],
-    specialPrices: [
-      "8,450,000 Toman",
-      "3,890,000 Toman",
-      "6,250,000 Toman",
-      "5,650,000 Toman",
-      "9,800,000 Toman",
-    ],
-    bestPrices: [
-      "12,900,000 Toman",
-      "7,450,000 Toman",
-      "4,100,000 Toman",
-      "5,950,000 Toman",
-      "3,750,000 Toman",
-    ],
-  },
-  ar: {
-    specialTag: "عرض خاص",
-    special: [
-      "مرآة بتشطيب باتينا",
-      "مزهرية خزفية يدوية",
-      "مصباح طاولة فينتاج",
-      "إطار لوحة كلاسيكي",
-      "تمثال برونزي أصيل",
-    ],
-    best: [
-      "ساعة حائط أنتيك",
-      "لوحة بارزة",
-      "شمعدان نحاسي",
-      "صينية منقوشة يدوياً",
-      "وعاء ديكوري بطابع قديم",
-    ],
-    specialPrices: [
-      "٨٬٤٥٠٬٠٠٠ تومان",
-      "٣٬٨٩٠٬٠٠٠ تومان",
-      "٦٬٢٥٠٬٠٠٠ تومان",
-      "٥٬٦٥٠٬٠٠٠ تومان",
-      "٩٬٨٠٠٬٠٠٠ تومان",
-    ],
-    bestPrices: [
-      "١٢٬٩٠٠٬٠٠٠ تومان",
-      "٧٬٤٥٠٬٠٠٠ تومان",
-      "٤٬١٠٠٬٠٠٠ تومان",
-      "٥٬٩٥٠٬٠٠٠ تومان",
-      "٣٬٧٥٠٬٠٠٠ تومان",
-    ],
-  },
-} as const;
+type Product = {
+  id: string;
+  image: string;
+  name: string;
+  price: string;
+  tag?: string;
+};
 
 const COPY = {
   fa: {
@@ -294,26 +146,6 @@ function getCopy(locale: string) {
   return COPY[(locale in COPY ? locale : "fa") as Locale];
 }
 
-function getLocalizedProducts(locale: string) {
-  const translation =
-    PRODUCT_TRANSLATIONS[
-      (locale in PRODUCT_TRANSLATIONS ? locale : "fa") as Locale
-    ];
-  return {
-    special: PRODUCTS.map((product, index) => ({
-      ...product,
-      name: translation.special[index],
-      price: translation.specialPrices[index],
-      tag: translation.specialTag,
-    })),
-    best: BEST_SELLERS.map((product, index) => ({
-      ...product,
-      name: translation.best[index],
-      price: translation.bestPrices[index],
-    })),
-  };
-}
-
 function ProductRail({
   title,
   text,
@@ -425,7 +257,7 @@ function ProductRail({
         >
           {displayItems.map((product, index) => (
             <Link
-              href="/products"
+              href={`/products/${product.id}`}
               key={`${product.name}-${index}`}
               dir={locale === "fa" || locale === "ar" ? "rtl" : "ltr"}
               className="border-border bg-card group relative shrink-0 basis-[78%] snap-start overflow-hidden rounded-2xl border sm:basis-[43%] lg:basis-[23%]"
@@ -460,7 +292,14 @@ function ProductRail({
 
 export function CommerceExtras({ locale }: { locale: string }) {
   const copy = getCopy(locale);
-  const products = getLocalizedProducts(locale);
+  const t = useTranslations("products");
+  const items: Product[] = CATALOG.map((product) => ({
+    id: product.id,
+    image: product.images[0],
+    name: t(`items.${product.id}.name`),
+    price: formatPrice(product.priceUsd, locale as Locale),
+  }));
+  const products = { special: items.slice(0, 5), best: items.slice(12, 17) };
   return (
     <>
       <ProductRail

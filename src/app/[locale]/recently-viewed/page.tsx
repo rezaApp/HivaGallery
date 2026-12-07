@@ -9,6 +9,7 @@ import { formatPrice } from "@/lib/currency";
 import { useLocale } from "next-intl";
 export default function RecentlyViewedPage() {
   const t = useTranslations("account");
+  const tProducts = useTranslations("products");
   const locale = useLocale() as "fa" | "en" | "ar";
   const router = useRouter();
   const user = useAuthStore((s) => s.user);
@@ -26,10 +27,10 @@ export default function RecentlyViewedPage() {
         {PRODUCTS.slice(0, 3).map((product) => (
           <Card key={product.id} className="p-5">
             <h2 className="text-foreground font-semibold">
-              {t("product", { id: product.id })}
+              {tProducts(`items.${product.id}.name`)}
             </h2>
             <p className="text-muted-foreground mt-2 line-clamp-2 text-sm">
-              {product.longDescription}
+              {tProducts(`items.${product.id}.description`)}
             </p>
             <p className="text-primary mt-4 font-bold">
               {formatPrice(product.priceUsd, locale)}

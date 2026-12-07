@@ -2,7 +2,7 @@
   "seo": {
     "home": {
       "title": "HIVA – Innovative Products & Digital Experiences",
-      "description": "Discover HIVA's curated collection of electronics, sports gear, kitchen essentials, accessories, and home office products."
+      "description": "Explore HIVA figurines, decorative objects, wall hooks, jewelry stands and vases."
     },
     "about": {
       "title": "About HIVA – Our Mission & Vision",
@@ -14,7 +14,7 @@
     },
     "products": {
       "title": "Shop Products – HIVA",
-      "description": "Browse HIVA's full catalog of premium electronics, sports equipment, kitchen appliances, accessories, and home office products."
+      "description": "Explore HIVA figurines, decorative objects, wall hooks, jewelry stands and vases."
     },
     "basket": {
       "title": "Your Basket – HIVA",
@@ -149,48 +149,8 @@
       "reviewsCount": "{count} reviews",
       "notFound": "Product not found",
       "backToProducts": "Back to Products",
-      "specKeys": {
-        "noiseCancelling": "Noise Cancellation",
-        "driver": "Driver Size",
-        "frequency": "Frequency Response",
-        "battery": "Battery Life",
-        "connectivity": "Connectivity",
-        "weight": "Weight",
-        "display": "Display",
-        "waterResistance": "Water Resistance",
-        "gps": "GPS",
-        "strap": "Strap Material",
-        "material": "Material",
-        "sole": "Sole Type",
-        "closure": "Closure",
-        "drop": "Drop Height",
-        "thickness": "Thickness",
-        "dimensions": "Dimensions",
-        "texture": "Surface Texture",
-        "capacity": "Capacity",
-        "grinder": "Built-in Grinder",
-        "programmable": "Programmable Timer",
-        "carafeType": "Carafe Type",
-        "power": "Power",
-        "slots": "Card Slots",
-        "protection": "RFID Protection",
-        "lens": "Lens Type",
-        "frame": "Frame Material",
-        "uv": "UV Protection",
-        "style": "Style",
-        "insulation": "Insulation Type",
-        "cold": "Cold Retention",
-        "hot": "Heat Retention",
-        "volume": "Volume",
-        "technology": "Light Technology",
-        "brightness": "Brightness",
-        "colorTemp": "Color Temperature",
-        "usbPort": "USB Charging Port",
-        "control": "Control Method",
-        "layout": "Keyboard Layout",
-        "switches": "Switch Type",
-        "backlighting": "Backlighting"
-      }
+      "specKeys": {},
+      "imageLabel": "Image {number} of {name}"
     },
     "pagination": {
       "previous": "Previous",
@@ -201,77 +161,129 @@
     "addedToBasket": "Product added to basket successfully",
     "addToBasket": "Add {name} to basket",
     "categories": {
-      "electronics": "Electronics",
-      "sports": "Sports",
-      "kitchen": "Kitchen",
-      "accessories": "Accessories",
-      "homeOffice": "Home & Office"
+      "figurines": "Figurines",
+      "rockingDecor": "Rocking decor",
+      "wallHooks": "Wall hooks",
+      "jewelryStands": "Jewelry stands",
+      "vases": "Vases",
+      "decor": "Decorative objects"
     },
     "subcategories": {
-      "electronics": {
-        "audio": "Audio & Headphones",
-        "wearables": "Smart Watches",
-        "peripherals": "Keyboards & Peripherals"
+      "figurines": {
+        "collection": "Figurines"
       },
-      "sports": {
-        "running": "Running & Walking",
-        "yoga": "Yoga & Pilates",
-        "hydration": "Hydration"
+      "rockingDecor": {
+        "collection": "Rocking decor"
       },
-      "kitchen": {
-        "coffee": "Coffee & Beverages",
-        "appliances": "Kitchen Appliances"
+      "wallHooks": {
+        "collection": "Wall hooks"
       },
-      "accessories": {
-        "wallets": "Wallets & Cards",
-        "eyewear": "Eyewear",
-        "watches": "Watches"
+      "jewelryStands": {
+        "collection": "Jewelry stands"
       },
-      "homeOffice": {
-        "lighting": "Lighting",
-        "desk": "Desk & Peripherals"
+      "vases": {
+        "collection": "Vases"
+      },
+      "decor": {
+        "collection": "Decorative objects"
       }
     },
     "items": {
-      "1": {
-        "name": "Wireless Headphones",
-        "description": "Noise-cancelling over-ear headphones with 30-hour battery life and premium sound quality."
+      "rocking-horse-gift": {
+        "name": "Rocking horse with gift box",
+        "description": "Rocking horse with gift box, from the HIVA decor collection."
       },
-      "2": {
-        "name": "Smart Watch",
-        "description": "Fitness tracker with heart-rate monitor, GPS, and 7-day battery life."
+      "rocking-horse-tree": {
+        "name": "Rocking horse with pine tree and gift",
+        "description": "Rocking horse with pine tree and gift, from the HIVA decor collection."
       },
-      "3": {
-        "name": "Running Shoes",
-        "description": "Lightweight and breathable shoes with responsive cushioning for all distances."
+      "rocking-horse-pole": {
+        "name": "Rocking horse with pole",
+        "description": "Rocking horse with pole, from the HIVA decor collection."
       },
-      "4": {
-        "name": "Yoga Mat",
-        "description": "Non-slip, eco-friendly 6mm thick mat with alignment lines and carry strap."
+      "jewelry-stand-dark": {
+        "name": "Dark bodice mannequin jewelry stand",
+        "description": "Dark bodice mannequin jewelry stand, from the HIVA decor collection."
       },
-      "5": {
-        "name": "Coffee Maker",
-        "description": "12-cup programmable drip coffee maker with built-in grinder and thermal carafe."
+      "jewelry-stand-rose": {
+        "name": "Rose mannequin jewelry stand",
+        "description": "Rose mannequin jewelry stand, from the HIVA decor collection."
       },
-      "6": {
-        "name": "Leather Wallet",
-        "description": "Slim genuine leather bi-fold wallet with RFID blocking and 8 card slots."
+      "snowy-pine-tree": {
+        "name": "Snowy decorative pine tree",
+        "description": "Snowy decorative pine tree, from the HIVA decor collection."
       },
-      "7": {
-        "name": "Sunglasses",
-        "description": "Polarized UV400 protection sunglasses with titanium frames and scratch-resistant lenses."
+      "golden-butterflies": {
+        "name": "Golden butterflies on a stand",
+        "description": "Golden butterflies on a stand, from the HIVA decor collection."
       },
-      "8": {
-        "name": "Water Bottle",
-        "description": "Double-walled insulated stainless steel bottle, keeps cold 24h and hot 12h."
+      "giraffe-wall-hook": {
+        "name": "Giraffe wall hook",
+        "description": "Giraffe wall hook, from the HIVA decor collection."
       },
-      "9": {
-        "name": "Desk Lamp",
-        "description": "LED desk lamp with adjustable color temperature, USB charging port, and touch control."
+      "horse-wall-hook": {
+        "name": "Horse head wall hook",
+        "description": "Horse head wall hook, from the HIVA decor collection."
       },
-      "10": {
-        "name": "Mechanical Keyboard",
-        "description": "Compact TKL mechanical keyboard with tactile switches and per-key RGB backlighting."
+      "elephant-wall-hook": {
+        "name": "Elephant wall hook",
+        "description": "Elephant wall hook, from the HIVA decor collection."
+      },
+      "ram-wall-hook": {
+        "name": "Ram wall hook",
+        "description": "Ram wall hook, from the HIVA decor collection."
+      },
+      "deer-wall-hook": {
+        "name": "Deer wall hook",
+        "description": "Deer wall hook, from the HIVA decor collection."
+      },
+      "green-scooter": {
+        "name": "Green classic scooter model",
+        "description": "Green classic scooter model, from the HIVA decor collection."
+      },
+      "bear-yellow-sweater": {
+        "name": "Bear in a yellow sweater",
+        "description": "Bear in a yellow sweater, from the HIVA decor collection."
+      },
+      "bear-brown-coat": {
+        "name": "Bear in a brown coat",
+        "description": "Bear in a brown coat, from the HIVA decor collection."
+      },
+      "rabbit-red-coat": {
+        "name": "Rabbit in a red coat",
+        "description": "Rabbit in a red coat, from the HIVA decor collection."
+      },
+      "woman-bowl": {
+        "name": "Woman with a bowl on her head",
+        "description": "Woman with a bowl on her head, from the HIVA decor collection."
+      },
+      "squirrel-pinecone": {
+        "name": "Squirrel with a pine cone",
+        "description": "Squirrel with a pine cone, from the HIVA decor collection."
+      },
+      "long-horned-gazelle": {
+        "name": "Long-horned gazelle figurine",
+        "description": "Long-horned gazelle figurine, from the HIVA decor collection."
+      },
+      "angel-flower-crown": {
+        "name": "Angel with a flower crown",
+        "description": "Angel with a flower crown, from the HIVA decor collection."
+      },
+      "butterfly-fairy": {
+        "name": "Fairy with butterfly wings",
+        "description": "Fairy with butterfly wings, from the HIVA decor collection."
+      },
+      "long-tailed-cat": {
+        "name": "Long-tailed cat figurine",
+        "description": "Long-tailed cat figurine, from the HIVA decor collection."
+      },
+      "girl-flower-vase": {
+        "name": "Girl with flower crown vase",
+        "description": "Girl with flower crown vase, from the HIVA decor collection."
+      },
+      "rocking-deer": {
+        "name": "Rocking deer",
+        "description": "Rocking deer, from the HIVA decor collection."
       }
     }
   },

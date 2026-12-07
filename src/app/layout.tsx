@@ -44,7 +44,7 @@ export const metadata: Metadata = {
     default: SITE_NAME,
   },
   description:
-    "Discover HIVA's curated collection of premium products — electronics, sports, kitchen, accessories, and home office.",
+    "Discover HIVA's collection of figurines, decorative objects, wall hooks, jewelry stands, and vases.",
   robots: { index: true, follow: true },
   openGraph: {
     siteName: SITE_NAME,

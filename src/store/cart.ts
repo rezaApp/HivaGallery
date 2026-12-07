@@ -51,7 +51,7 @@ export const useCartStore = create<CartStore>()(
     }),
     {
       name: "user-cart",
-      version: 2,
+      version: 3,
       storage: createJSONStorage(() =>
         typeof window !== "undefined" ? localStorage : sessionStorage
       ),

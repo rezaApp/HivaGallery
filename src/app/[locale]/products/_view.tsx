@@ -4,16 +4,12 @@ import { Suspense, useState, useMemo } from "react";
 import { useTranslations } from "next-intl";
 import { useSearchParams } from "next/navigation";
 import {
-  Activity,
   ArrowUpAZ,
   ArrowDownAZ,
   ArrowUpNarrowWide,
   ArrowDownWideNarrow,
   ChevronLeft,
   ChevronRight,
-  Coffee,
-  Cpu,
-  Laptop,
   Tag,
   X,
 } from "lucide-react";
@@ -24,33 +20,18 @@ import { cn } from "@/lib/utils";
 import { PRODUCTS } from "@/lib/mock-products";
 import type { ProductCategory, ProductSortKey, ProductCardDto } from "@/types";
 
+import { CATEGORY_KEYS, SUBCATEGORY_MAP } from "@/lib/product-data";
+
 const PAGE_SIZE = 6;
 
-// Canonical ordered list keeps the sidebar order stable
-const CATEGORY_KEYS: ProductCategory[] = [
-  "electronics",
-  "sports",
-  "kitchen",
-  "accessories",
-  "homeOffice",
-];
-
 const CATEGORY_ICONS: Record<ProductCategory, React.ElementType> = {
-  electronics: Cpu,
-  sports: Activity,
-  kitchen: Coffee,
-  accessories: Tag,
-  homeOffice: Laptop,
+  figurines: Tag,
+  rockingDecor: Tag,
+  wallHooks: Tag,
+  jewelryStands: Tag,
+  vases: Tag,
+  decor: Tag,
 };
-
-const SUBCATEGORY_MAP: Record<ProductCategory, string[]> = {
-  electronics: ["audio", "wearables", "peripherals"],
-  sports: ["running", "yoga", "hydration"],
-  kitchen: ["coffee", "appliances"],
-  accessories: ["wallets", "eyewear", "watches"],
-  homeOffice: ["lighting", "desk"],
-};
-
 const SORT_ICONS = {
   "name-asc": ArrowUpAZ,
   "name-desc": ArrowDownAZ,
@@ -100,13 +81,9 @@ function ProductsContent() {
   const [columns, setColumns] = useState<Columns>(4);
   const [page, setPage] = useState(1);
 
-  const categoryLabels: Record<ProductCategory, string> = {
-    electronics: t("categories.electronics"),
-    sports: t("categories.sports"),
-    kitchen: t("categories.kitchen"),
-    accessories: t("categories.accessories"),
-    homeOffice: t("categories.homeOffice"),
-  };
+  const categoryLabels = Object.fromEntries(
+    CATEGORY_KEYS.map((key) => [key, t(`categories.${key}`)])
+  ) as Record<ProductCategory, string>;
 
   function getSubcatLabel(catKey: string, subKey: string) {
     return t(`subcategories.${catKey}.${subKey}` as Parameters<typeof t>[0]);
@@ -137,6 +114,7 @@ function ProductsContent() {
 
   const allProducts: ProductCardDto[] = PRODUCTS.map((data) => ({
     id: data.id,
+    imageUrl: data.images[0],
     priceUsd: data.priceUsd,
     categoryKey: data.categoryKey as ProductCategory,
     subcategoryKey: data.subcategoryKey,

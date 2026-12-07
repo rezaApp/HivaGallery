@@ -13,14 +13,10 @@ import {
 } from "@/components/ui/select";
 import { Button } from "@/components/ui/button";
 import {
-  Activity,
   ChevronDown,
   ChevronRight,
-  Coffee,
-  Cpu,
   Globe,
   Home,
-  Laptop,
   Menu,
   ShoppingCart,
   Tag,
@@ -33,6 +29,7 @@ import { useCartStore } from "@/store/cart";
 import { ThemeToggle } from "@/components/theme-toggle";
 import { UserMenu } from "@/components/account/user-menu";
 import { cn } from "@/lib/utils";
+import { CATEGORY_KEYS, SUBCATEGORY_MAP } from "@/lib/product-data";
 import type { ProductCategory } from "@/types";
 
 const LOCALES: { code: Locale; label: string }[] = [
@@ -47,33 +44,11 @@ type MegaMenuItem = {
   subcategories: string[];
 };
 
-const MEGA_MENU: MegaMenuItem[] = [
-  {
-    key: "electronics",
-    icon: Cpu,
-    subcategories: ["audio", "wearables", "peripherals"],
-  },
-  {
-    key: "sports",
-    icon: Activity,
-    subcategories: ["running", "yoga", "hydration"],
-  },
-  {
-    key: "kitchen",
-    icon: Coffee,
-    subcategories: ["coffee", "appliances"],
-  },
-  {
-    key: "accessories",
-    icon: Tag,
-    subcategories: ["wallets", "eyewear", "watches"],
-  },
-  {
-    key: "homeOffice",
-    icon: Laptop,
-    subcategories: ["lighting", "desk"],
-  },
-];
+const MEGA_MENU: MegaMenuItem[] = CATEGORY_KEYS.map((key) => ({
+  key,
+  icon: Tag,
+  subcategories: SUBCATEGORY_MAP[key],
+}));
 
 export function Header() {
   const t = useTranslations("nav");
