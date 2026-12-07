@@ -1,0 +1,20 @@
+[ 1105061ms] [INFO] %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold @ http://localhost:3101/_next/static/chunks/node_modules_next_dist_1ybzpk2._.js:2478
+[ 1105182ms] [LOG] [HMR] connected @ http://localhost:3101/_next/static/chunks/node_modules_next_dist_1ybzpk2._.js:2478
+[ 1105400ms] [WARNING] Image with src "/images/logo/hivaLogo.png" has either width or height modified, but not the other. If you use CSS to change the size of your image, also include the styles 'width: "auto"' or 'height: "auto"' to maintain the aspect ratio. @ http://localhost:3101/_next/static/chunks/node_modules_next_dist_1ybzpk2._.js:2478
+[ 1105448ms] [WARNING] Image with src "/images/products/rocking-horse-gift/IMG_0632.webp" was detected as the Largest Contentful Paint (LCP). Please add the `loading="eager"` property if this image is above the fold.
+Read more: https://nextjs.org/docs/app/api-reference/components/image#loading @ http://localhost:3101/_next/static/chunks/node_modules_next_dist_1ybzpk2._.js:2478
+[ 1105552ms] [LOG] [Fast Refresh] rebuilding @ http://localhost:3101/_next/static/chunks/node_modules_next_dist_1ybzpk2._.js:2478
+[ 1105591ms] [LOG] [Fast Refresh] done in 138ms @ http://localhost:3101/_next/static/chunks/node_modules_next_dist_1ybzpk2._.js:2478
+[ 1105776ms] [INFO] %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold @ http://localhost:3101/_next/static/chunks/node_modules_next_dist_1ybzpk2._.js:2478
+[ 1105859ms] [LOG] [HMR] connected @ http://localhost:3101/_next/static/chunks/node_modules_next_dist_1ybzpk2._.js:2478
+[ 1106009ms] [WARNING] Image with src "/images/logo/hivaLogo.png" has either width or height modified, but not the other. If you use CSS to change the size of your image, also include the styles 'width: "auto"' or 'height: "auto"' to maintain the aspect ratio. @ http://localhost:3101/_next/static/chunks/node_modules_next_dist_1ybzpk2._.js:2478
+[ 1106253ms] [INFO] %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold @ http://localhost:3101/_next/static/chunks/node_modules_next_dist_1ybzpk2._.js:2478
+[ 1106278ms] [LOG] [HMR] connected @ http://localhost:3101/_next/static/chunks/node_modules_next_dist_1ybzpk2._.js:2478
+[ 1106499ms] [WARNING] Image with src "/images/logo/hivaLogo.png" has either width or height modified, but not the other. If you use CSS to change the size of your image, also include the styles 'width: "auto"' or 'height: "auto"' to maintain the aspect ratio. @ http://localhost:3101/_next/static/chunks/node_modules_next_dist_1ybzpk2._.js:2478
+[ 1106574ms] [WARNING] Image with src "/images/products/rocking-deer/IMG_0617.webp" was detected as the Largest Contentful Paint (LCP). Please add the `loading="eager"` property if this image is above the fold.
+Read more: https://nextjs.org/docs/app/api-reference/components/image#loading @ http://localhost:3101/_next/static/chunks/node_modules_next_dist_1ybzpk2._.js:2478
+[ 1106688ms] [INFO] %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold @ http://localhost:3101/_next/static/chunks/node_modules_next_dist_1ybzpk2._.js:2478
+[ 1106714ms] [LOG] [HMR] connected @ http://localhost:3101/_next/static/chunks/node_modules_next_dist_1ybzpk2._.js:2478
+[ 1106823ms] [WARNING] Image with src "/images/logo/hivaLogo.png" has either width or height modified, but not the other. If you use CSS to change the size of your image, also include the styles 'width: "auto"' or 'height: "auto"' to maintain the aspect ratio. @ http://localhost:3101/_next/static/chunks/node_modules_next_dist_1ybzpk2._.js:2478
+[ 1112822ms] [LOG] [Fast Refresh] rebuilding @ http://localhost:3101/_next/static/chunks/node_modules_next_dist_1ybzpk2._.js:2478
+[ 1112847ms] [LOG] [Fast Refresh] done in 98ms @ http://localhost:3101/_next/static/chunks/node_modules_next_dist_1ybzpk2._.js:2478
