@@ -56,7 +56,7 @@ export function RelatedProducts({
               aria-hidden="true"
               tabIndex={-1}
             />
-            <div className="bg-muted relative flex aspect-square items-center justify-center">
+            <div className="relative flex aspect-square items-center justify-center">
               <ProductImage
                 src={product.images[0]}
                 alt={name}

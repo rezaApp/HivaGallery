@@ -43,7 +43,7 @@ export function ProductCard({ product }: ProductCardProps) {
         aria-hidden="true"
         tabIndex={-1}
       />
-      <div className="bg-muted relative flex aspect-square items-center justify-center">
+      <div className="relative flex aspect-square items-center justify-center">
         <ProductImage
           src={product.imageUrl}
           alt={product.name}
