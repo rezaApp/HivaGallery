@@ -261,7 +261,7 @@ function ProductRail({
               href={`/products/${product.id}`}
               key={`${product.name}-${index}`}
               dir={locale === "fa" || locale === "ar" ? "rtl" : "ltr"}
-              className="border-border bg-card group relative shrink-0 basis-[78%] snap-start overflow-hidden rounded-2xl border sm:basis-[43%] lg:basis-[23%]"
+              className="bg-background/10 border-border/10 group relative shrink-0 basis-[78%] snap-start overflow-hidden rounded-2xl border backdrop-blur-sm sm:basis-[43%] lg:basis-[23%]"
             >
               <div className="relative aspect-[4/4.5] overflow-hidden">
                 <ProductImage
@@ -318,40 +318,57 @@ export function CommerceExtras({ locale }: { locale: string }) {
             </h2>
           </div>
           <div className="grid auto-rows-[180px] gap-4 md:grid-cols-4">
-            <div className="relative overflow-hidden rounded-2xl md:col-span-2 md:row-span-2">
+            <div className="relative row-span-2 overflow-hidden rounded-2xl md:col-span-2">
               <Image
-                src="/images/hero/slide-4.png"
+                src="/images/home/one-of-a-kind.webp"
                 alt=""
                 fill
                 sizes="(max-width: 768px) 100vw, 50vw"
                 className="object-cover"
               />
-              <div className="absolute inset-0 bg-linear-to-t from-black/75 to-transparent" />
+              <div className="absolute inset-0 bg-linear-to-t from-black/70 via-black/10 to-transparent" />
               <div className="absolute inset-x-6 bottom-6 text-white">
                 <Gem className="mb-2 size-5" />
                 <p className="text-xl font-bold">{copy.bentoOne}</p>
               </div>
             </div>
-            <div className="bg-primary text-primary-foreground flex flex-col justify-between rounded-2xl p-6 md:col-span-2">
-              <Sparkles className="size-6" />
-              <div>
+            <div className="relative overflow-hidden rounded-2xl md:col-span-2">
+              <Image
+                src="/images/home/corners.webp"
+                alt=""
+                fill
+                sizes="(max-width: 768px) 100vw, 50vw"
+                className="object-cover"
+              />
+              <div className="absolute inset-0 bg-linear-to-t from-black/70 via-black/10 to-transparent" />
+              <div className="absolute inset-x-6 bottom-6 flex items-end justify-between gap-4 text-white">
                 <p className="text-xl font-bold">{copy.bentoText}</p>
-                <p className="mt-2 text-sm opacity-70">HIVA Atelier</p>
+                <Sparkles className="size-6 shrink-0" />
               </div>
-            </div>
-            <div className="bg-card border-border flex flex-col justify-between rounded-2xl border p-6">
-              <MoveLeft className="text-primary size-6 rtl:rotate-180" />
-              <p className="text-foreground font-bold">{copy.bentoTwo}</p>
             </div>
             <div className="relative overflow-hidden rounded-2xl">
               <Image
-                src="/images/hero/slide-5.png"
+                src="/images/home/shipping.webp"
                 alt=""
                 fill
                 sizes="(max-width: 768px) 100vw, 25vw"
                 className="object-cover"
               />
-              <div className="absolute inset-0 bg-black/30" />
+              <div className="absolute inset-0 bg-linear-to-t from-black/70 via-black/10 to-transparent" />
+              <div className="absolute inset-x-5 bottom-5 flex items-center justify-between gap-3 text-white">
+                <p className="text-lg font-bold">{copy.bentoTwo}</p>
+                <MoveLeft className="size-5 shrink-0 rtl:rotate-180" />
+              </div>
+            </div>
+            <div className="relative overflow-hidden rounded-2xl">
+              <Image
+                src="/images/home/consult.webp"
+                alt=""
+                fill
+                sizes="(max-width: 768px) 100vw, 25vw"
+                className="object-cover"
+              />
+              <div className="absolute inset-0 bg-linear-to-t from-black/70 via-black/10 to-transparent" />
               <p className="absolute inset-x-5 bottom-5 text-lg font-bold text-white">
                 {copy.bentoThree}
               </p>
