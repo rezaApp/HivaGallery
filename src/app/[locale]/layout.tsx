@@ -25,6 +25,14 @@ export async function generateMetadata({
       siteName: SITE_NAME,
       type: "website",
       locale: LOCALE_OG[locale] ?? "en_US",
+      images: [
+        {
+          url: "/images/og-default.jpg",
+          width: 1200,
+          height: 630,
+          alt: SITE_NAME,
+        },
+      ],
     },
     twitter: TWITTER_CARD,
   };
