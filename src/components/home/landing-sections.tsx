@@ -105,7 +105,7 @@ export async function LandingSections({ locale }: { locale: string }) {
     <main className="overflow-hidden">
       <section className="mx-auto grid w-full max-w-7xl gap-10 px-6 py-18 lg:grid-cols-[1.15fr_.85fr] lg:items-center lg:gap-20 lg:py-28">
         <div className="max-w-2xl">
-          <div className="text-primary/70 mb-5 flex items-center gap-3 text-xs font-bold tracking-[0.18em] uppercase">
+          <div className="text-primary/70 mb-5 flex items-center gap-3 text-xs font-bold tracking-[0.18em] uppercase rtl:tracking-normal rtl:normal-case">
             <Sparkles className="size-4" />
             {copy.eyebrow}
           </div>
@@ -125,7 +125,7 @@ export async function LandingSections({ locale }: { locale: string }) {
         </div>
         <div className="border-border bg-card relative min-h-76 overflow-hidden rounded-2xl border p-3 shadow-lg sm:min-h-96">
           <Image
-            src="/images/hero/slide-6.png"
+            src="/images/hero/slide-6-framed.webp"
             alt=""
             fill
             sizes="(max-width: 1024px) 100vw, 40vw"
@@ -163,28 +163,29 @@ export async function LandingSections({ locale }: { locale: string }) {
               <Link
                 key={category}
                 href={`/products?category=${category}`}
-                className="group bg-primary relative min-h-80 overflow-hidden rounded-2xl"
+                className="group bg-background/10 border-border/10 relative min-h-96 overflow-hidden rounded-2xl border backdrop-blur-sm"
               >
-                <Image
-                  src={
-                    PRODUCTS.find(
-                      (product) => product.categoryKey === category
-                    )!.images[0]
-                  }
-                  alt={t(`categories.${category}`)}
-                  fill
-                  sizes="(max-width: 768px) 100vw, 33vw"
-                  className="object-cover transition duration-500 group-hover:scale-105"
-                />
-                <div className="absolute inset-0 bg-linear-to-t from-black/80 via-black/10 to-transparent" />
-                <div className="absolute inset-x-6 bottom-6 text-white">
+                <div className="absolute inset-x-6 top-6 bottom-32">
+                  <Image
+                    src={
+                      PRODUCTS.find(
+                        (product) => product.categoryKey === category
+                      )!.images[0]
+                    }
+                    alt={t(`categories.${category}`)}
+                    fill
+                    sizes="(max-width: 768px) 100vw, 33vw"
+                    className="object-contain transition duration-500 group-hover:scale-105"
+                  />
+                </div>
+                <div className="text-foreground absolute inset-x-6 bottom-6">
                   <h3 className="text-2xl font-bold">
                     {t(`categories.${category}`)}
                   </h3>
-                  <p className="mt-2 text-sm text-white/80">
+                  <p className="text-muted-foreground mt-2 text-sm">
                     {t(`subcategories.${category}.collection`)}
                   </p>
-                  <span className="mt-5 inline-flex items-center gap-2 text-sm font-semibold">
+                  <span className="text-primary mt-5 inline-flex items-center gap-2 text-sm font-semibold">
                     {copy.discover}
                     <ArrowLeft className="size-4 rtl:rotate-180" />
                   </span>
