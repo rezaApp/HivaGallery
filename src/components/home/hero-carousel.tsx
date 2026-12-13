@@ -94,17 +94,6 @@ export function HeroCarousel({ slides }: { slides: readonly HeroSlide[] }) {
           );
         })}
       </div>
-      <div className="hero-cylinder__content pointer-events-none absolute inset-0 z-10 flex flex-col items-center justify-center px-8 text-center">
-        <span className="mb-5 text-[10px] font-semibold tracking-[0.42em] text-[oklch(96%_0.02_78/0.75)] uppercase">
-          HIVA / {String(index + 1).padStart(2, "0")}
-        </span>
-        <h1 className="max-w-2xl text-3xl font-semibold tracking-tight text-[oklch(97%_0.015_78)] drop-shadow-2xl sm:text-5xl md:text-6xl">
-          {t(`${active.key}Title`)}
-        </h1>
-        <p className="mt-4 max-w-lg text-sm leading-7 text-[oklch(96%_0.02_78/0.85)] sm:text-base">
-          {t(`${active.key}Subtitle`)}
-        </p>
-      </div>
       <div className="absolute inset-x-0 bottom-8 z-20 flex items-center justify-center gap-3">
         <button
           onPointerDown={(event) => event.stopPropagation()}
