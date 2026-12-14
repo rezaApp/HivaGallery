@@ -62,31 +62,39 @@ export function HeroCarousel({ slides }: { slides: readonly HeroSlide[] }) {
         className="hero-cylinder__scene"
         style={{ transform: "rotateX(-3deg) scale(0.88)" }}
       >
-        {[-2, -1, 0, 1, 2].map((offset) => {
-          const slideIndex = (index + offset + slides.length) % slides.length;
+        {[-3, -2, -1, 0, 1, 2, 3].map((offset) => {
+          // Cards are keyed by their absolute position, so each one glides
+          // along the cylinder and the ±3 cards fade in/out off-stage
+          // instead of sweeping across the front when the loop wraps.
+          const absolute = position + offset;
+          const slideIndex =
+            ((absolute % slides.length) + slides.length) % slides.length;
           const slide = slides[slideIndex];
           return (
             <button
-              key={slide.key}
+              key={absolute}
               type="button"
+              tabIndex={Math.abs(offset) === 3 ? -1 : undefined}
+              aria-hidden={Math.abs(offset) === 3 || undefined}
               aria-label={t("goToSlide", { number: slideIndex + 1 })}
               aria-current={offset === 0}
               className={cn(
                 "hero-cylinder__card",
                 offset === 0 && "hero-cylinder__card--active",
-                Math.abs(offset) === 2 && "hero-cylinder__card--edge"
+                Math.abs(offset) >= 2 && "hero-cylinder__card--edge",
+                Math.abs(offset) === 3 && "hero-cylinder__card--hidden"
               )}
               style={{
                 transform: `rotateY(${offset * 26}deg) translateZ(clamp(330px, 38vw, 480px))`,
               }}
-              onClick={() => goTo(slideIndex)}
+              onClick={() => setPosition(absolute)}
             >
               <Image
                 src={slide.portraitImage}
                 alt={t(`${slide.key}Title`)}
                 fill
                 sizes="180px"
-                priority={offset <= 0}
+                priority={Math.abs(offset) <= 2}
                 className="object-cover"
               />
               <span className="hero-cylinder__card-shade" />
