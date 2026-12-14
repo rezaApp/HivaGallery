@@ -159,68 +159,76 @@ function ProductRail({
   locale: string;
 }) {
   const scroller = useRef<HTMLDivElement>(null);
-  const currentIndex = useRef(0);
   const pauseAutoplay = useRef(false);
-  const resetTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const settleTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const isRtl = locale === "fa" || locale === "ar";
   const orderedItems = isRtl ? [...items].reverse() : items;
   const displayItems = [...orderedItems, ...orderedItems, ...orderedItems];
+
+  const cardLeft = useCallback(
+    (card: HTMLElement, container: HTMLElement) =>
+      card.offsetLeft - (isRtl ? container.clientWidth - card.offsetWidth : 0),
+    [isRtl]
+  );
 
   const scrollToCard = useCallback(
     (cardIndex: number, behavior: ScrollBehavior) => {
       const container = scroller.current;
       const card = container?.children[cardIndex] as HTMLElement | undefined;
       if (container && card) {
-        container.scrollTo({
-          left:
-            card.offsetLeft -
-            (isRtl ? container.clientWidth - card.offsetWidth : 0),
-          behavior,
-        });
+        container.scrollTo({ left: cardLeft(card, container), behavior });
       }
     },
-    [isRtl]
+    [cardLeft]
   );
+
+  const currentCard = useCallback(() => {
+    const container = scroller.current;
+    if (!container) return items.length;
+    let best = 0;
+    let bestDistance = Infinity;
+    Array.from(container.children).forEach((child, index) => {
+      const distance = Math.abs(
+        cardLeft(child as HTMLElement, container) - container.scrollLeft
+      );
+      if (distance < bestDistance) {
+        best = index;
+        bestDistance = distance;
+      }
+    });
+    return best;
+  }, [cardLeft, items.length]);
 
   useEffect(() => {
     scrollToCard(items.length, "auto");
   }, [items.length, scrollToCard]);
 
-  const goTo = useCallback(
-    (index: number) => {
-      const nextIndex = (index + items.length) % items.length;
-      const resetAfterMove = index < 0 || index >= items.length;
-      const cardIndex =
-        index < 0
-          ? items.length - 1
-          : index >= items.length
-            ? items.length * 2
-            : items.length + nextIndex;
+  // Once scrolling settles, silently jump back to the equivalent card in the
+  // middle copy so the rail can keep moving in one direction forever.
+  const settle = useCallback(() => {
+    const index = currentCard();
+    if (index < items.length) scrollToCard(index + items.length, "auto");
+    else if (index >= items.length * 2)
+      scrollToCard(index - items.length, "auto");
+  }, [currentCard, items.length, scrollToCard]);
 
-      if (resetTimer.current) clearTimeout(resetTimer.current);
-      scrollToCard(cardIndex, "smooth");
-      if (resetAfterMove) {
-        resetTimer.current = setTimeout(() => {
-          scrollToCard(items.length + nextIndex, "auto");
-        }, 450);
-      }
-      currentIndex.current = nextIndex;
-    },
-    [items.length, scrollToCard]
-  );
+  const handleScroll = () => {
+    if (settleTimer.current) clearTimeout(settleTimer.current);
+    settleTimer.current = setTimeout(settle, 140);
+  };
 
   const scroll = (direction: number) =>
-    goTo(currentIndex.current + direction * (isRtl ? -1 : 1));
+    scrollToCard(currentCard() + direction * (isRtl ? -1 : 1), "smooth");
 
   useEffect(() => {
     const id = window.setInterval(() => {
-      if (!pauseAutoplay.current) goTo(currentIndex.current + 1);
+      if (!pauseAutoplay.current) scrollToCard(currentCard() + 1, "smooth");
     }, 4500);
     return () => {
       window.clearInterval(id);
-      if (resetTimer.current) clearTimeout(resetTimer.current);
+      if (settleTimer.current) clearTimeout(settleTimer.current);
     };
-  }, [goTo]);
+  }, [currentCard, scrollToCard]);
 
   return (
     <section className="py-16 sm:py-22">
@@ -249,6 +257,7 @@ function ProductRail({
         </div>
         <div
           ref={scroller}
+          onScroll={handleScroll}
           dir="ltr"
           onMouseEnter={() => (pauseAutoplay.current = true)}
           onMouseLeave={() => (pauseAutoplay.current = false)}
@@ -261,14 +270,14 @@ function ProductRail({
               href={`/products/${product.id}`}
               key={`${product.name}-${index}`}
               dir={locale === "fa" || locale === "ar" ? "rtl" : "ltr"}
-              className="bg-background/10 border-border/10 group relative shrink-0 basis-[78%] snap-start overflow-hidden rounded-2xl border backdrop-blur-sm sm:basis-[43%] lg:basis-[23%]"
+              className="bg-background/10 border-border/10 group relative shrink-0 basis-[calc((100%-2rem)/2.1)] snap-start overflow-hidden rounded-2xl border backdrop-blur-sm sm:basis-[43%] lg:basis-[23%]"
             >
               <div className="relative aspect-[4/4.5] overflow-hidden">
                 <ProductImage
                   src={product.image}
                   alt={product.name}
                   fill
-                  sizes="(max-width: 640px) 78vw, (max-width: 1024px) 43vw, 23vw"
+                  sizes="(max-width: 640px) 46vw, (max-width: 1024px) 43vw, 23vw"
                   className="transition duration-500 group-hover:scale-105"
                 />
                 {"tag" in product && (
