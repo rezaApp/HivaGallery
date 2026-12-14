@@ -109,7 +109,7 @@ export default function ProductDetailView() {
       {/* Hero */}
       <div className="grid gap-8 lg:grid-cols-2 lg:gap-12">
         <div className="space-y-3">
-          <div className="bg-muted relative aspect-square overflow-hidden rounded-2xl">
+          <div className="bg-background/10 border-border/10 relative aspect-square overflow-hidden rounded-2xl border backdrop-blur-sm">
             <Image
               src={
                 selectedImage && product.images.includes(selectedImage)
@@ -131,7 +131,7 @@ export default function ProductDetailView() {
                 aria-label={td("imageLabel", { number: index + 1, name })}
                 aria-pressed={(selectedImage ?? product.images[0]) === image}
                 className={cn(
-                  "relative size-20 overflow-hidden rounded-lg border-2",
+                  "bg-background/10 relative size-20 overflow-hidden rounded-lg border-2 backdrop-blur-sm",
                   (selectedImage ?? product.images[0]) === image
                     ? "border-primary"
                     : "border-transparent"
