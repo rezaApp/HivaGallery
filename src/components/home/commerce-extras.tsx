@@ -430,8 +430,8 @@ export function FaqAndFooter({ locale }: { locale: string }) {
       </section>
       <footer className="bg-secondary text-foreground border-border dark:bg-background relative overflow-hidden border-t">
         <Fireflies />
-        <div className="relative mx-auto grid max-w-7xl gap-10 px-6 py-14 md:grid-cols-[1.5fr_1fr_1fr]">
-          <div>
+        <div className="relative mx-auto grid max-w-7xl grid-cols-2 gap-x-6 gap-y-10 px-6 py-14 md:grid-cols-[1.5fr_1fr_1fr] md:gap-10">
+          <div className="col-span-2 md:col-span-1">
             <div className="flex items-center gap-2 text-xl font-bold">
               <Gem className="size-5" /> HIVA
             </div>
@@ -462,6 +462,7 @@ export function FaqAndFooter({ locale }: { locale: string }) {
               </a>
             </div>
           </div>
+
           <div>
             <h3 className="font-bold">{copy.products}</h3>
             <nav className="mt-4 grid gap-3 text-sm opacity-70">
