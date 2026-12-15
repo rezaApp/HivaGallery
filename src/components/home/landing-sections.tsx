@@ -117,7 +117,7 @@ export async function LandingSections({ locale }: { locale: string }) {
         </div>
       </section>
 
-      <section className="bg-card border-border border-y py-16">
+      <section className="bg-card/30 border-border border-y py-8 backdrop-blur-md sm:py-16">
         <div className="mx-auto max-w-7xl px-6">
           <h2 className="text-foreground mb-9 text-center text-2xl font-bold sm:text-3xl">
             {copy.benefitsTitle}
