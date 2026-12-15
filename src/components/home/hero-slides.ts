@@ -8,7 +8,9 @@ export type HeroSlide = {
 };
 
 const PUBLIC_DIR = join(process.cwd(), "public");
-const SLIDE_COUNT = 10;
+// Slide order. Slides 4 and 5 both show a rabbit, so they are kept apart
+// (including across the loop wrap-around) by interleaving other slides.
+const SLIDE_ORDER = [1, 4, 2, 5, 6, 3, 7, 8, 9, 10];
 const DESKTOP_IMAGE_COUNT = 6;
 
 /**
@@ -19,7 +21,7 @@ const DESKTOP_IMAGE_COUNT = 6;
  */
 export function getHeroSlides(): HeroSlide[] {
   const slides: HeroSlide[] = [];
-  for (let n = 1; n <= SLIDE_COUNT; n++) {
+  for (const n of SLIDE_ORDER) {
     const portraitImage = `/images/hero/portrate/${n}.png`;
     if (!existsSync(join(PUBLIC_DIR, portraitImage))) continue;
     slides.push({
