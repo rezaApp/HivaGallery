@@ -32,7 +32,7 @@ export function HeroCarousel({ slides }: { slides: readonly HeroSlide[] }) {
   const active = slides[index];
   return (
     <section
-      className="hero-cylinder relative -mt-20 h-[calc(72vh+5rem)] min-h-155 w-full overflow-hidden sm:-mt-24 sm:h-[calc(73vh+6rem)]"
+      className="hero-cylinder relative -mt-20 h-[50svh] min-h-88 w-full overflow-hidden sm:-mt-24 sm:h-[calc(73vh+6rem)] sm:min-h-155"
       aria-roledescription="carousel"
       aria-label={t(`${active.key}Title`)}
       onMouseEnter={() => setPaused(true)}
@@ -102,7 +102,7 @@ export function HeroCarousel({ slides }: { slides: readonly HeroSlide[] }) {
           );
         })}
       </div>
-      <div className="absolute inset-x-0 bottom-8 z-20 flex items-center justify-center gap-3">
+      <div className="absolute inset-x-0 bottom-4 z-20 flex items-center justify-center gap-3 sm:bottom-8">
         <button
           onPointerDown={(event) => event.stopPropagation()}
           type="button"

@@ -378,13 +378,13 @@
   }
   @media (max-width: 640px) {
     .hero-cylinder__scene {
-      inset: 12% 0 5%;
+      inset: 4% 0 10%;
     }
     .hero-cylinder__card {
-      width: 116px;
-      height: 224px;
-      margin-top: -112px;
-      margin-left: -58px;
+      width: 108px;
+      height: 208px;
+      margin-top: -104px;
+      margin-left: -54px;
     }
   }
   @media (min-width: 641px) {
