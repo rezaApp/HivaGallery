@@ -179,9 +179,9 @@
     isolation: isolate;
     background: radial-gradient(
       circle at 50% 42%,
-      oklch(35% 0.035 70),
-      oklch(20% 0.025 70) 48%,
-      oklch(12% 0.02 70)
+      oklch(48% 0.045 72),
+      oklch(33% 0.035 70) 48%,
+      oklch(22% 0.025 70)
     );
     perspective: 1450px;
     touch-action: pan-y;
@@ -194,12 +194,12 @@
     background:
       linear-gradient(
         90deg,
-        oklch(12% 0.02 70 / 0.72),
+        oklch(20% 0.025 70 / 0.5),
         transparent 35%,
         transparent 65%,
-        oklch(12% 0.02 70 / 0.72)
+        oklch(20% 0.025 70 / 0.5)
       ),
-      linear-gradient(0deg, oklch(10% 0.02 70 / 0.8), transparent 42%);
+      linear-gradient(0deg, oklch(18% 0.025 70 / 0.55), transparent 42%);
     pointer-events: none;
   }
   .hero-cylinder__scene {
