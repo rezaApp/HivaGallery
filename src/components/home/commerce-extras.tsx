@@ -361,7 +361,7 @@ export function CommerceExtras({ locale }: { locale: string }) {
                 alt=""
                 fill
                 sizes="(max-width: 768px) 100vw, 25vw"
-                className="object-cover"
+                className="object-cover object-[50%_28%]"
               />
               <div className="absolute inset-0 bg-linear-to-t from-black/70 via-black/10 to-transparent" />
               <div className="absolute inset-x-5 bottom-5 flex items-center justify-between gap-3 text-white">
